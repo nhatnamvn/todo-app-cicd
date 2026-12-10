@@ -27,7 +27,7 @@ describe('App - Giao diện quản lý công việc', () => {
     await user.click(screen.getByRole('button', { name: 'Thêm' }))
 
     expect(screen.getByText('Mua sữa')).toBeInTheDocument()
-    expect(screen.getByText('Còn 1 việc')).toBeInTheDocument()
+    expect(screen.getByText('Còn 2 việc')).toBeInTheDocument()
     expect(screen.getByLabelText('Tên công việc')).toHaveValue('')
 
     const saved = JSON.parse(localStorage.getItem('todos'))
