@@ -93,4 +93,13 @@ describe('App - Giao diện quản lý công việc', () => {
     expect(screen.getByText('Làm lab 1')).toBeInTheDocument()
     expect(screen.getByText('Làm lab 2')).toBeInTheDocument()
   })
+
+  it('hiển thị bộ đếm số ký tự theo nội dung đang nhập', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    expect(screen.getByText('0/100 ký tự')).toBeInTheDocument()
+    await user.type(screen.getByLabelText('Tên công việc'), 'Học React')
+    expect(screen.getByText('9/100 ký tự')).toBeInTheDocument()
+  })
 })

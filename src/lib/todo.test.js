@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import {
   STORAGE_KEY,
   countRemaining,
+  countTitleLength,
   createTask,
   filterTasks,
   loadTasks,
@@ -74,6 +75,11 @@ describe('filterTasks & countRemaining & loadTasks', () => {
   it('đếm đúng số công việc chưa hoàn thành', () => {
     expect(countRemaining(sample)).toBe(2)
     expect(countRemaining([])).toBe(0)
+  })
+
+  it('đếm đúng độ dài tiêu đề sau khi cắt khoảng trắng', () => {
+    expect(countTitleLength('   ')).toBe(0)
+    expect(countTitleLength('  Học CI/CD  ')).toBe(9)
   })
 
   describe('loadTasks', () => {
