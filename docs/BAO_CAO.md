@@ -1,73 +1,65 @@
 # Báo cáo Thực hành CI/CD với GitHub Actions, Vercel và Giám sát Ứng dụng
 
 ## Thông tin sinh viên
-- **Họ tên:** [Điền họ tên]
-- **Mã số sinh viên:** [Điền MSSV]
-- **Link GitHub repo:** [Điền link repo]
-- **Link website production (Vercel):** [Điền link Vercel]
+- **Họ tên:** Lưu Nhật Nam
+- **Mã số sinh viên:** 23520973
+- **Link GitHub repo:** https://github.com/nhatnamvn/todo-app-cicd
+- **Link website production (Vercel):** https://todo-app-cicd-alpha.vercel.app
 
 ---
 
 ## Phần 1: Xây dựng website đơn giản kèm test
-- **Số lượng Unit test (`src/lib/todo.test.js`):** 10 test
-- **Số lượng Giao diện test (`src/App.test.jsx`):** 5 test
-- **Số lượng E2E test (`e2e/todo.spec.js`):** 3 test
-- **Ảnh chụp chạy `npm test` và `npm run test:e2e`:**
-  - ![Kết quả npm test](images/phan1-npm-test.png)
-  - ![Kết quả npm run test:e2e](images/phan1-e2e-test.png)
+- **Số lượng test ban đầu ở Phần 1 (chụp trong ảnh bên dưới):**
+  - Unit test (`src/lib/todo.test.js`): **10 test** (sau khi bổ sung 2 tính năng ở Phần 3 tăng lên **12 test**)
+  - Giao diện / Integration test (`src/App.test.jsx`): **5 test** (sau khi bổ sung 2 tính năng ở Phần 3 tăng lên **7 test**)
+  - E2E test (`e2e/todo.spec.js`): **3 test**
+- **Ảnh chạy `npm test` và `npm run test:e2e`:**
+  - Kết quả `npm test` (Unit + Integration):
+    ![Kết quả npm test](images/Unit_Intergation.png)
+  - Kết quả `npm run test:e2e` (Playwright):
+    ![Kết quả npm run test:e2e](images/E2E.png)
 
 ---
 
 ## Phần 2: GitHub Actions chạy test tự động
-- **Ảnh workflow chạy xanh trên `main`:**
-  - ![Workflow xanh](images/phan2-workflow-xanh.png)
-- **Ảnh Pull Request bị CI báo đỏ kèm dòng log chỉ ra test sai (nhánh `thu-loi`):**
-  - ![PR đỏ](images/phan2-pr-do.png)
-  - ![Log lỗi](images/phan2-log-loi.png)
+- **Ảnh workflow `CI` chạy xanh trên nhánh `main`:**
+  ![Workflow xanh trên main](images/CI.png)
+- **Thực nghiệm Pull Request báo đỏ (nhánh `thu-loi`, PR #1 — https://github.com/nhatnamvn/todo-app-cicd/pull/1):**
+  - Ảnh PR bị CI báo đỏ ở job `unit-and-build` (job `e2e` bị `Skipped` do `needs: unit-and-build`):
+    ![PR bị CI báo đỏ](images/LoiCI.png)
+  - Ảnh log chi tiết chỉ ra test sai (`Unable to find an element with the text: Còn 2 việc`):
+    ![Chi tiết log lỗi CI](images/DetailLoiCI.png)
 
 ---
 
 ## Phần 3: Pull Request, bảo vệ nhánh `main` và Merge
-- **Ảnh cấu hình bảo vệ nhánh (`main`):**
-  - ![Branch protection](images/phan3-branch-protection.png)
-- **Thông báo khi thử push thẳng lên `main`:**
-  - `[Dán thông báo git push bị từ chối]`
-- **Ảnh Pull Request đỏ bị khóa nút Merge:**
-  - ![Nút Merge bị khóa](images/phan3-merge-locked.png)
-- **Danh sách Pull Request đã merge (ít nhất 3 PR):**
-  1. [Link PR #1 - ...]
-  2. [Link PR #2 - ...]
-  3. [Link PR #3 - ...]
+- **Ảnh cấu hình bảo vệ nhánh `main`** (`Require a pull request before merging` với 0 approval, bắt buộc status checks `unit-and-build` & `e2e`, `Require branches to be up to date`, `Do not allow bypassing the above settings`):
+  ![Cấu hình bảo vệ nhánh main](images/BranchProtection.png)
+- **Thông báo thực tế khi thử `git push origin main` trực tiếp:**
+  ```text
+  remote: error: GH006: Protected branch update failed for refs/heads/main.
+  remote:
+  remote: - Changes must be made through a pull request.
+  remote:
+  remote: - 2 of 2 required status checks are expected.
+  To https://github.com/nhatnamvn/todo-app-cicd.git
+   ! [remote rejected] main -> main (protected branch hook declined)
+  error: failed to push some refs to 'https://github.com/nhatnamvn/todo-app-cicd.git'
+  ```
+- **Danh sách Pull Request đã merge vào `main`:**
+  1. **PR #2** (`feature/doi-tieu-de`): Cập nhật tiêu đề trang và bổ sung E2E test — https://github.com/nhatnamvn/todo-app-cicd/pull/2
+  2. **PR #3** (`feature/dem-ky-tu`): Thêm bộ đếm số ký tự khi nhập tên công việc (`countTitleLength`) kèm unit/UI test — https://github.com/nhatnamvn/todo-app-cicd/pull/3
+  3. **PR #4** (`feature/thong-bao-trong-theo-bo-loc`): Hiển thị thông báo danh sách trống theo bộ lọc (`getEmptyMessage`) kèm unit/UI test — https://github.com/nhatnamvn/todo-app-cicd/pull/4
+  4. **PR #5** (`docs/hoan-thien-bao-cao`): Hoàn thiện `docs/BAO_CAO.md` và ảnh minh chứng — https://github.com/nhatnamvn/todo-app-cicd/pull/5
 
 ---
 
 ## Phần 4: Deploy lên Vercel
-- **Link bản Preview (từ PR):** [Điền link preview]
-- **Link bản Production (`main`):** [Điền link production]
-- **Thời gian đo được từ lúc bấm Merge đến lúc Production cập nhật:** `[Điền số giây/phút thật]`
+- **Link bản Preview (tạo từ PR #2):** https://todo-app-cicd-git-feature-doi-tieu-de-luu-nhat-nam.vercel.app
+- **Link bản Production (`main`):** https://todo-app-cicd-alpha.vercel.app
+- **Thời gian đo được từ lúc bấm Merge PR #2 đến lúc Production cập nhật tiêu đề trang mới (`Todo App - Quản lý công việc hằng ngày`):** **38,65 giây** (`00:00:38.65`).
 
 ---
 
-## Phần mở rộng A: Theo dõi lỗi bằng Firebase Crashlytics (nếu thực hiện)
-- **Ảnh lỗi thử (`?debug=1`) và thời gian chờ:**
-  - ![Lỗi thử](images/mo-rong-a-loi-thu.png)
-- **Ảnh issue crash từ dữ liệu hỏng `{hỏng` (có mã phiên bản commit):**
-  - ![Issue crash](images/mo-rong-a-crash.png)
-- **Link Pull Request sửa lỗi kèm test hồi quy:** [Điền link PR]
-- **Ảnh lỗi đã bắt (handled) sau khi sửa:**
-  - ![Handled error](images/mo-rong-a-handled.png)
-- **Trả lời 2 câu hỏi cuối Phần A:**
-  1. *Vì sao test ở Phần 1 không phát hiện lỗi này?* [Trả lời]
-  2. *Bạn biết bản sửa đã có hiệu lực nhờ thông tin nào trên Crashlytics?* [Trả lời]
-
----
-
-## Phần mở rộng B: Firebase Analytics (nếu thực hiện)
-- **Ảnh DebugView có các sự kiện:**
-  - ![DebugView](images/mo-rong-b-debugview.png)
-- **Bảng số liệu thật (sau khi mời ≥ 5 người dùng thử):**
-  - [Điền bảng số liệu thật]
-- **3 nhận xét và 3 đề xuất cải thiện:**
-  1. [Nhận xét 1 + Đề xuất 1]
-  2. [Nhận xét 2 + Đề xuất 2]
-  3. [Nhận xét 3 + Đề xuất 3]
+## Phần mở rộng A & B
+- Trong đợt nộp bài này tập trung hoàn thành đầy đủ Phần bắt buộc (Phần 1–4); chưa triển khai Phần mở rộng A (Firebase Crashlytics) và Phần mở rộng B (Firebase Analytics).
