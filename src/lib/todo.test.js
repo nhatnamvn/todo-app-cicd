@@ -5,6 +5,7 @@ import {
   countTitleLength,
   createTask,
   filterTasks,
+  getEmptyMessage,
   loadTasks,
   removeTask,
   toggleTask,
@@ -80,6 +81,12 @@ describe('filterTasks & countRemaining & loadTasks', () => {
   it('đếm đúng độ dài tiêu đề sau khi cắt khoảng trắng', () => {
     expect(countTitleLength('   ')).toBe(0)
     expect(countTitleLength('  Học CI/CD  ')).toBe(9)
+  })
+
+  it('trả về thông báo danh sách trống đúng theo từng bộ lọc', () => {
+    expect(getEmptyMessage('all')).toBe('Chưa có công việc nào phù hợp.')
+    expect(getEmptyMessage('active')).toBe('Không còn công việc nào chưa xong.')
+    expect(getEmptyMessage('done')).toBe('Chưa có công việc nào đã xong.')
   })
 
   describe('loadTasks', () => {

@@ -6,6 +6,7 @@ import {
   countTitleLength,
   createTask,
   filterTasks,
+  getEmptyMessage,
   loadTasks,
   removeTask,
   toggleTask,
@@ -115,7 +116,7 @@ function App() {
       </div>
 
       {visibleTasks.length === 0 ? (
-        <p className="todo-empty">Chưa có công việc nào phù hợp.</p>
+        <p className="todo-empty">{getEmptyMessage(filter)}</p>
       ) : (
         <ul className="todo-list">
           {visibleTasks.map((task) => (

@@ -102,4 +102,15 @@ describe('App - Giao diện quản lý công việc', () => {
     await user.type(screen.getByLabelText('Tên công việc'), 'Học React')
     expect(screen.getByText('9/100 ký tự')).toBeInTheDocument()
   })
+
+  it('hiển thị thông báo trống tương ứng khi chuyển bộ lọc', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    expect(screen.getByText('Chưa có công việc nào phù hợp.')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Chưa xong' }))
+    expect(screen.getByText('Không còn công việc nào chưa xong.')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Đã xong' }))
+    expect(screen.getByText('Chưa có công việc nào đã xong.')).toBeInTheDocument()
+  })
 })

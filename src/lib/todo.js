@@ -70,6 +70,19 @@ export function countTitleLength(title) {
 }
 
 /**
+ * Trả về thông báo danh sách trống phù hợp với bộ lọc hiện tại.
+ */
+export function getEmptyMessage(filter) {
+  if (filter === 'active') {
+    return 'Không còn công việc nào chưa xong.'
+  }
+  if (filter === 'done') {
+    return 'Chưa có công việc nào đã xong.'
+  }
+  return 'Chưa có công việc nào phù hợp.'
+}
+
+/**
  * Đọc danh sách công việc từ localStorage.
  * Ở Phần 1 cố tình giữ đơn giản (chưa bọc try/catch) đúng theo hướng dẫn bài thực hành
  * để Phần mở rộng A minh họa lỗi crash khi dữ liệu localStorage bị hỏng.
