@@ -63,6 +63,13 @@ export function countRemaining(tasks) {
 }
 
 /**
+ * Đếm độ dài tiêu đề sau khi cắt khoảng trắng hai đầu.
+ */
+export function countTitleLength(title) {
+  return String(title ?? '').trim().length
+}
+
+/**
  * Đọc danh sách công việc từ localStorage.
  * Ở Phần 1 cố tình giữ đơn giản (chưa bọc try/catch) đúng theo hướng dẫn bài thực hành
  * để Phần mở rộng A minh họa lỗi crash khi dữ liệu localStorage bị hỏng.

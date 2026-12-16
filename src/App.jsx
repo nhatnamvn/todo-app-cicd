@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import {
+  MAX_TITLE_LENGTH,
   STORAGE_KEY,
   countRemaining,
+  countTitleLength,
   createTask,
   filterTasks,
   loadTasks,
@@ -48,6 +50,7 @@ function App() {
 
   const visibleTasks = filterTasks(tasks, filter)
   const remaining = countRemaining(tasks)
+  const titleLength = countTitleLength(title)
 
   return (
     <main className="todo-app">
@@ -58,9 +61,20 @@ function App() {
 
       <form className="todo-form" onSubmit={handleAdd} noValidate>
         <div className="todo-input-group">
-          <label htmlFor="todo-input" className="todo-label-text">
-            Tên công việc
-          </label>
+          <div className="todo-label-row">
+            <label htmlFor="todo-input" className="todo-label-text">
+              Tên công việc
+            </label>
+            <span
+              className={
+                titleLength > MAX_TITLE_LENGTH
+                  ? 'todo-char-count over'
+                  : 'todo-char-count'
+              }
+            >
+              {titleLength}/{MAX_TITLE_LENGTH} ký tự
+            </span>
+          </div>
           <div className="todo-input-row">
             <input
               id="todo-input"

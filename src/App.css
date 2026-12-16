@@ -33,12 +33,28 @@
   margin-bottom: 18px;
 }
 
+.todo-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
 .todo-label-text {
   display: block;
-  margin-bottom: 6px;
   font-size: 0.9rem;
   font-weight: 600;
   color: #374151;
+}
+
+.todo-char-count {
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.todo-char-count.over {
+  color: #dc2626;
+  font-weight: 600;
 }
 
 .todo-input-row {
