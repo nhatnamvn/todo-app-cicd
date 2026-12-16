@@ -3,6 +3,7 @@ import { test, expect } from '@playwright/test'
 test.describe('Todo App E2E', () => {
   test('thêm, đánh dấu hoàn thành và lọc công việc', async ({ page }) => {
     await page.goto('/')
+    await expect(page).toHaveTitle('Todo App - Quản lý công việc hằng ngày')
 
     await page.getByLabel('Tên công việc').fill('Nộp báo cáo')
     await page.getByRole('button', { name: 'Thêm' }).click()
